@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrevista RH - Xpress Internacional</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 1; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 0.5; }
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid;
+            border-image: linear-gradient(135deg, #ff6b6b, #ee5a24) 1;
+            display: inline-block;
+            font-weight: 800;
+        }
+
+        .subsection-title {
+            color: #4a5568;
+            font-size: 1.4rem;
+            margin: 2rem 0 1rem 0;
+            font-weight: 700;
+            position: relative;
+            padding-left: 1rem;
+        }
+
+        .subsection-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            border-radius: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: #2d3748;
+            font-size: 1.05rem;
+        }
+
+        input[type="text"], 
+        input[type="number"], 
+        input[type="email"],
+        select, 
+        textarea {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        input[type="text"]:focus, 
+        input[type="number"]:focus, 
+        input[type="email"]:focus,
+        select:focus, 
+        textarea:focus {
+            outline: none;
+            border-color: #ff6b6b;
+            box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.1);
+            background: rgba(255, 255, 255, 0.95);
+            transform: translateY(-2px);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.5);
+            border: 2px solid transparent;
+        }
+
+        .checkbox-item:hover {
+            background: rgba(255, 107, 107, 0.1);
+            border-color: rgba(255, 107, 107, 0.3);
+            transform: translateY(-2px);
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            appearance: none;
+            border: 2px solid #cbd5e0;
+            border-radius: 6px;
+            background: white;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        input[type="checkbox"]:checked {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            border-color: #ff6b6b;
+        }
+
+        input[type="checkbox"]:checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.3);
+            height: 12px;
+            border-radius: 6px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b6b, #ee5a24, #ff6b6b);
+            background-size: 200% 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 6px;
+            animation: shimmer 2s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .btn {
+            padding: 0.9rem 1.8rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-size: 0.95rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+        }
+
+        .section-nav {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .section-nav-btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .section-nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .section-nav-btn.active {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            color: #22c55e;
+            margin-bottom: 1rem;
+        }
+
+        .success-message h2 {
+            margin-bottom: 1.5rem;
+            color: #2d3748;
+        }
+
+        .success-message p {
+            margin-bottom: 2rem;
+            color: #4a5568;
+            font-size: 1.1rem;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .form-section {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        .validation-error {
+            color: #e53e3e;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .form-group.error input,
+        .form-group.error textarea,
+        .form-group.error select {
+            border-color: #e53e3e;
+            box-shadow: 0 0 0 4px rgba(229, 62, 62, 0.1);
+        }
+
+        .form-group.error .validation-error {
+            display: block;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .subsection-title {
+                font-size: 1.2rem;
+            }
+
+            .btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .section-nav-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+
+            .whatsapp-btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-text {
+                font-size: 1.4rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .navigation {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        /* Botón de WhatsApp fijo */
+        .whatsapp-fixed {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            display: none;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .whatsapp-fixed.visible {
+            display: flex;
+            align-items: center;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Partículas animadas -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Botón de WhatsApp fijo -->
+    <a href="https://wa.link/v0dqdm" class="whatsapp-btn whatsapp-fixed" target="_blank" id="fixedWhatsappBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+        </svg>
+        <span>Enviar PDF</span>
+    </a>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">X</div>
+                <div class="logo-text">XPRESS RH - Entrevista Estratégica</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Interview Section -->
+        <div id="interview">
+            <div class="card">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                
+                <div class="section-nav" id="sectionNav">
+                    <!-- Se llenará dinámicamente con JavaScript -->
+                </div>
+                
+                <form id="interviewForm">
+                    <!-- Información del Entrevistado -->
+                    <div class="form-section active" id="section-0" data-title="Información Básica">
+                        <h2 class="section-title">👤 Información del Entrevistado</h2>
+                        
+                        <div class="form-group">
+                            <label for="nombre">📝 Nombre Completo:</label>
+                            <input type="text" id="nombre" name="nombre" required placeholder="Ingresa tu nombre completo">
+                            <div class="validation-error">Por favor ingresa tu nombre completo</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="puesto">💼 Puesto:</label>
+                            <select id="puesto" name="puesto" required>
+                                <option value="">Seleccionar puesto...</option>
+                                <option value="coordinador_capacitacion">🎓 Coordinador de Capacitación</option>
+                                <option value="coordinador_capital_humano">👥 Coordinador de Capital Humano</option>
+                                <option value="instructor_capacitacion">📚 Instructor Capacitación</option>
+                                <option value="gerente_rh">⭐ Gerente de Recursos Humanos</option>
+                                <option value="coordinador_reclutamiento">🔍 Coordinador de Reclutamiento y Selección</option>
+                                <option value="lider_capacitacion">🏆 Líder de Capacitación</option>
+                            </select>
+                            <div class="validation-error">Por favor selecciona tu puesto</div>
+                        </div>
+                    </div>
+
+                    <!-- Bloque 1: Mapeo de Responsabilidades -->
+                    <div class="form-section" id="section-1" data-title="Responsabilidades">
+                        <h2 class="section-title">🎯 Bloque 1: Mapeo de Responsabilidades</h2>
+                        
+                        <h3 class="subsection-title">1.1 Definición del Rol</h3>
+                        <div class="form-group">
+                            <label for="responsabilidades_principales">💡 Cuéntame en tus propias palabras, ¿cuáles son tus principales responsabilidades en el día a día?</label>
+                            <textarea id="responsabilidades_principales" name="responsabilidades_principales" placeholder="Describe tus actividades principales..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="actividades_tiempo">⏰ ¿Qué actividades consumen más tiempo en tu semana?</label>
+                            <textarea id="actividades_tiempo" name="actividades_tiempo" placeholder="Lista las actividades que más tiempo te toman..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="tareas_compartidas">🤝 ¿Hay tareas que compartes con otros miembros del equipo?</label>
+                            <textarea id="tareas_compartidas" name="tareas_compartidas" placeholder="Describe las tareas colaborativas..."></textarea>
+                        </div>
+
+                        <h3 class="subsection-title">1.2 Subáreas que Maneja</h3>
+                        <div class="form-group">
+                            <label>📋 De las siguientes áreas de RH, ¿cuáles manejas directa o indirectamente?</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="reclutamiento" name="subareas[]" value="reclutamiento">
+                                    <label for="reclutamiento">🔍 Reclutamiento y Selección</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="capacitacion" name="subareas[]" value="capacitacion">
+                                    <label for="capacitacion">📚 Capacitación y Desarrollo</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="onboarding" name="subareas[]" value="onboarding">
+                                    <label for="onboarding">👋 Onboarding de nuevo personal</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="nomina" name="subareas[]" value="nomina">
+                                    <label for="nomina">💰 Administración de nómina</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="expedientes" name="subareas[]" value="expedientes">
+                                    <label for="expedientes">📁 Expedientes de personal</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="evaluacion" name="subareas[]" value="evaluacion">
+                                    <label for="evaluacion">⭐ Evaluación de desempeño</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="relaciones" name="subareas[]" value="relaciones">
+                                    <label for="relaciones">🤝 Relaciones laborales</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="cumplimiento" name="subareas[]" value="cumplimiento">
+                                    <label for="cumplimiento">⚖️ Cumplimiento legal/normativo</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="comunicacion" name="subareas[]" value="comunicacion">
+                                    <label for="comunicacion">📢 Comunicación interna</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="bienestar" name="subareas[]" value="bienestar">
+                                    <label for="bienestar">🌟 Bienestar y clima laboral</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="reportes" name="subareas[]" value="reportes">
+                                    <label for="reportes">📊 Reportes y métricas</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="otras_subareas">➕ Otras subáreas:</label>
+                            <input type="text" id="otras_subareas" name="otras_subareas" placeholder="Especifica otras áreas que manejas...">
+                        </div>
+
+                        <h3 class="subsection-title">1.3 Interacciones del Equipo</h3>
+                        <div class="form-group">
+                            <label for="colaboraciones">👥 ¿Con quién del equipo de RH colaboras más frecuentemente y para qué?</label>
+                            <textarea id="colaboraciones" name="colaboraciones" placeholder="Describe tus colaboraciones más frecuentes..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Bloque 2: Análisis de Procesos Actuales -->
+                    <div class="form-section" id="section-2" data-title="Procesos Actuales">
+                        <h2 class="section-title">⚙️ Bloque 2: Análisis de Procesos Actuales</h2>
+                        
+                        <h3 class="subsection-title">2.1 Herramientas y Sistemas Actuales</h3>
+                        <div class="form-group">
+                            <label for="herramientas_software">💻 ¿Qué software/sistemas usas actualmente?</label>
+                            <textarea id="herramientas_software" name="herramientas_software" placeholder="Lista los programas y sistemas que utilizas..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="uso_excel">📊 Excel: ¿Para qué lo usas? ¿Qué tan complejo?</label>
+                            <textarea id="uso_excel" name="uso_excel" placeholder="Describe cómo usas Excel y qué tipo de funciones utilizas..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="documentos_fisicos">📄 Documentos físicos: ¿Cuáles y por qué?</label>
+                            <textarea id="documentos_fisicos" name="documentos_fisicos" placeholder="¿Qué documentos manejas en físico y por qué razón?"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="comunicacion_herramientas">📱 ¿Qué herramientas usas para comunicarte? (Email, WhatsApp, Teams, etc.)</label>
+                            <textarea id="comunicacion_herramientas" name="comunicacion_herramientas" placeholder="Describe las herramientas de comunicación que utilizas..."></textarea>
+                        </div>
+
+                        <h3 class="subsection-title">2.2 Flujo de Trabajo Típico</h3>
+                        <div class="form-group">
+                            <label for="actividad_principal">🔄 Toma tu actividad más importante y cuéntame paso a paso cómo la realizas desde el inicio hasta el final:</label>
+                            <textarea id="actividad_principal" name="actividad_principal" placeholder="Describe el proceso paso a paso..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Bloque 3: Identificación de Puntos de Dolor -->
+                    <div class="form-section" id="section-3" data-title="Puntos de Dolor">
+                        <h2 class="section-title">😫 Bloque 3: Identificación de Puntos de Dolor</h2>
+                        
+                        <h3 class="subsection-title">3.1 Frustraciones Principales</h3>
+                        <div class="form-group">
+                            <label for="frustraciones">😤 ¿Cuáles son las 3 cosas que más te frustran o te quitan tiempo en tu trabajo diario?</label>
+                            <textarea id="frustraciones" name="frustraciones" placeholder="Describe tus principales frustraciones..."></textarea>
+                        </div>
+                        
+                        <h3 class="subsection-title">3.2 Tareas Repetitivas</h3>
+                        <div class="form-group">
+                            <label for="tareas_repetitivas">🔄 ¿Qué actividades sientes que repites mucho y podrían automatizarse?</label>
+                            <textarea id="tareas_repetitivas" name="tareas_repetitivas" placeholder="Lista las tareas repetitivas que realizas..."></textarea>
+                        </div>
+                        
+                        <h3 class="subsection-title">3.3 Comunicación y Respuesta</h3>
+                        <div class="form-group">
+                            <label for="consultas_frecuentes">💬 ¿Qué tipo de consultas o solicitudes recibes más frecuentemente del personal?</label>
+                            <textarea id="consultas_frecuentes" name="consultas_frecuentes" placeholder="Describe las consultas más comunes..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Bloque 4: Visión y Necesidades -->
+                    <div class="form-section" id="section-4" data-title="Visión y Necesidades">
+                        <h2 class="section-title">🔮 Bloque 4: Visión y Necesidades</h2>
+                        
+                        <h3 class="subsection-title">4.1 Escenario Ideal</h3>
+                        <div class="form-group">
+                            <label for="mejora_ideal">✨ Si pudieras mejorar una sola cosa de tu trabajo con tecnología, ¿qué sería?</label>
+                            <textarea id="mejora_ideal" name="mejora_ideal" placeholder="Describe la mejora que imaginas..."></textarea>
+                        </div>
+                        
+                        <h3 class="subsection-title">4.2 Experiencia Tecnológica</h3>
+                        <div class="form-group">
+                            <label for="comodidad_tecnologia">💻 ¿Qué tan cómodo te sientes aprendiendo nuevas herramientas digitales? (1-10)</label>
+                            <input type="number" id="comodidad_tecnologia" name="comodidad_tecnologia" min="1" max="10" placeholder="Del 1 al 10">
+                        </div>
+                        
+                        <h3 class="subsection-title">4.3 Disponibilidad para Capacitación</h3>
+                        <div class="form-group">
+                            <label>📚 ¿Qué formato de capacitación funcionaría mejor para ti?</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="capacitacion_presencial" name="formatos_capacitacion[]" value="presencial">
+                                    <label for="capacitacion_presencial">🏫 Sesiones presenciales grupales</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="capacitacion_tutoriales" name="formatos_capacitacion[]" value="tutoriales">
+                                    <label for="capacitacion_tutoriales">🎥 Tutoriales en línea paso a paso</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="capacitacion_casos" name="formatos_capacitacion[]" value="casos">
+                                    <label for="capacitacion_casos">📝 Práctica con casos reales de la empresa</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="capacitacion_acompanamiento" name="formatos_capacitacion[]" value="acompanamiento">
+                                    <label for="capacitacion_acompanamiento">👩‍💻 Acompañamiento individual inicial</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bloque 5: Priorización y Recursos -->
+                    <div class="form-section" id="section-5" data-title="Priorización">
+                        <h2 class="section-title">📌 Bloque 5: Priorización y Recursos</h2>
+                        
+                        <h3 class="subsection-title">5.1 Impacto vs Esfuerzo</h3>
+                        <div class="form-group">
+                            <label for="priorizacion_problemas">⚖️ De los problemas que mencionaste, ¿cuáles crees que serían más fáciles de resolver y cuáles tendrían mayor impacto?</label>
+                            <textarea id="priorizacion_problemas" name="priorizacion_problemas" placeholder="Describe cómo priorizarías las soluciones..."></textarea>
+                        </div>
+                        
+                        <h3 class="subsection-title">5.2 Recursos Disponibles</h3>
+                        <div class="form-group">
+                            <label for="recursos_disponibles">🛠️ ¿Qué recursos tienes disponibles para implementar mejoras?</label>
+                            <textarea id="recursos_disponibles" name="recursos_disponibles" placeholder="Describe los recursos con los que cuentas..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Bloque 6: Cierre y Próximos Pasos -->
+                    <div class="form-section" id="section-6" data-title="Cierre">
+                        <h2 class="section-title">✅ Bloque 6: Cierre y Próximos Pasos</h2>
+                        
+                        <h3 class="subsection-title">6.1 Herramientas de IA</h3>
+                        <div class="form-group">
+                            <label for="herramientas_ia_mind">🤖 ¿Ya tienes en mente algunas herramientas de IA que te gustaría ver como implementarlas?</label>
+                            <textarea id="herramientas_ia_mind" name="herramientas_ia_mind" placeholder="Menciona las herramientas de IA que conoces o te interesaría implementar..."></textarea>
+                        </div>
+                        
+                        <h3 class="subsection-title">6.2 Información Adicional</h3>
+                        <div class="form-group">
+                            <label for="informacion_adicional">💡 ¿Hay algo más que consideres importante que deba saber para ayudarlos mejor?</label>
+                            <textarea id="informacion_adicional" name="informacion_adicional" placeholder="Cualquier información adicional..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Success Message -->
+                    <div class="form-section" id="section-success">
+                        <div class="success-message">
+                            <div class="success-icon">✅</div>
+                            <h2>¡Entrevista Completa!</h2>
+                            <p>Gracias por completar la entrevista estratégica. Tus respuestas nos ayudarán a diseñar un plan personalizado de implementación de herramientas de IA para tu área de RH.</p>
+                            <p>Por favor descarga el PDF con tus respuestas y envíalo a Iveth por WhatsApp para continuar con el proceso.</p>
+                            <button id="downloadPdfBtn" class="btn btn-primary">📥 Descargar Respuestas en PDF</button>
+                            <a href="https://wa.link/v0dqdm" class="whatsapp-btn" target="_blank">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white">
+                                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+                                </svg>
+                                Enviar a Iveth por WhatsApp
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="navigation">
+                        <button type="button" id="prevBtn" class="btn btn-secondary" disabled>⬅ Anterior</button>
+                        <button type="button" id="nextBtn" class="btn btn-primary">Siguiente ➡</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuración inicial
+        const { jsPDF } = window.jspdf;
+        let currentSection = 0;
+        const totalSections = document.querySelectorAll('.form-section').length - 1; // Restamos 1 porque la última es el mensaje de éxito
+        
+        // Inicializar la navegación por secciones
+        document.addEventListener('DOMContentLoaded', function() {
+            initSectionNavigation();
+            updateProgressBar();
+            setupEventListeners();
+            createParticles();
+        });
+        
+        // Inicializar la navegación entre secciones
+        function initSectionNavigation() {
+            const sectionNav = document.getElementById('sectionNav');
+            const sections = document.querySelectorAll('.form-section');
+            
+            sections.forEach((section, index) => {
+                if (index < sections.length - 1) { // Excluimos la sección de éxito
+                    const title = section.dataset.title || `Sección ${index + 1}`;
+                    const btn = document.createElement('button');
+                    btn.className = 'section-nav-btn';
+                    btn.textContent = title;
+                    btn.dataset.section = index;
+                    btn.addEventListener('click', () => navigateToSection(index));
+                    
+                    if (index === 0) btn.classList.add('active');
+                    sectionNav.appendChild(btn);
+                }
+            });
+        }
+        
+        // Configurar event listeners
+        function setupEventListeners() {
+            document.getElementById('nextBtn').addEventListener('click', nextSection);
+            document.getElementById('prevBtn').addEventListener('click', prevSection);
+            
+            // Modificado para usar la nueva versión de generatePDF
+            document.getElementById('downloadPdfBtn').addEventListener('click', async function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                try {
+                    await generatePDF();
+                    // Asegurar que el botón de WhatsApp permanezca visible
+                    document.getElementById('fixedWhatsappBtn').classList.add('visible');
+                    
+                    // Opcional: Scroll a la sección de éxito para móviles
+                    document.getElementById('section-success').scrollIntoView({ behavior: 'smooth' });
+                } catch (error) {
+                    console.error('Error al generar PDF:', error);
+                    alert('Ocurrió un error al generar el PDF. Por favor intenta nuevamente.');
+                }
+            });
+            
+            // Validación en tiempo real para campos requeridos
+            document.querySelectorAll('[required]').forEach(input => {
+                input.addEventListener('blur', validateField);
+            });
+        }
+        
+        // Navegar a la siguiente sección
+        function nextSection() {
+            if (!validateCurrentSection()) return;
+            
+            if (currentSection < totalSections - 1) {
+                navigateToSection(currentSection + 1);
+            } else {
+                // Última sección - mostrar mensaje de éxito
+                document.querySelectorAll('.form-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById('section-success').classList.add('active');
+                document.getElementById('prevBtn').style.display = 'none';
+                document.getElementById('nextBtn').style.display = 'none';
+                updateProgressBar();
+                
+                // Mostrar botón de WhatsApp al llegar a la sección de éxito
+                document.getElementById('fixedWhatsappBtn').classList.add('visible');
+            }
+        }
+        
+        // Navegar a la sección anterior
+        function prevSection() {
+            if (currentSection > 0) {
+                navigateToSection(currentSection - 1);
+            }
+        }
+        
+        // Navegar a una sección específica
+        function navigateToSection(sectionIndex) {
+            // Ocultar sección actual
+            document.querySelector(`#section-${currentSection}`).classList.remove('active');
+            document.querySelector(`.section-nav-btn[data-section="${currentSection}"]`).classList.remove('active');
+            
+            // Mostrar nueva sección
+            currentSection = sectionIndex;
+            document.querySelector(`#section-${currentSection}`).classList.add('active');
+            document.querySelector(`.section-nav-btn[data-section="${currentSection}"]`).classList.add('active');
+            
+            // Actualizar botones de navegación
+            document.getElementById('prevBtn').disabled = currentSection === 0;
+            
+            // Actualizar barra de progreso
+            updateProgressBar();
+            
+            // Desplazar a la parte superior de la sección
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Validar la sección actual
+        function validateCurrentSection() {
+            let isValid = true;
+            const currentSectionElement = document.querySelector(`#section-${currentSection}`);
+            
+            currentSectionElement.querySelectorAll('[required]').forEach(input => {
+                if (!validateField({ target: input })) {
+                    isValid = false;
+                }
+            });
+            
+            return isValid;
+        }
+        
+        // Validar un campo individual
+        function validateField(e) {
+            const input = e.target;
+            const formGroup = input.closest('.form-group');
+            
+            if (input.checkValidity()) {
+                formGroup.classList.remove('error');
+                return true;
+            } else {
+                formGroup.classList.add('error');
+                return false;
+            }
+        }
+        
+        // Actualizar la barra de progreso
+        function updateProgressBar() {
+            const progress = (currentSection / (totalSections - 1)) * 100;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+            
+            if (currentSection === totalSections - 1) {
+                document.getElementById('progressFill').style.width = '100%';
+            }
+        }
+        
+        // Generar PDF con las respuestas (versión mejorada)
+        function generatePDF() {
+            return new Promise((resolve) => {
+                const doc = new jsPDF();
+                const formData = new FormData(document.getElementById('interviewForm'));
+                
+                // Configuración de estilos
+                const primaryColor = '#667eea';
+                const secondaryColor = '#ee5a24';
+                const textColor = '#333333';
+                const lightTextColor = '#666666';
+                
+                // Configuración de márgenes
+                const margin = 15;
+                let yPosition = margin;
+                
+                // Encabezado del PDF
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(18);
+                doc.setTextColor(primaryColor);
+                doc.text('Entrevista Estratégica RH - Respuestas', 105, yPosition, { align: 'center' });
+                yPosition += 10;
+                
+                doc.setFontSize(12);
+                doc.setTextColor(lightTextColor);
+                doc.text('Xpress Internacional - Recursos Humanos', 105, yPosition, { align: 'center' });
+                yPosition += 15;
+                
+                // Línea decorativa
+                doc.setDrawColor(secondaryColor);
+                doc.setLineWidth(0.5);
+                doc.line(margin, yPosition, doc.internal.pageSize.width - margin, yPosition);
+                yPosition += 10;
+                
+                // Información básica
+                doc.setFontSize(14);
+                doc.setTextColor(secondaryColor);
+                doc.text('Información del Entrevistado', margin, yPosition);
+                yPosition += 10;
+                
+                doc.setFontSize(11);
+                doc.setTextColor(textColor);
+                doc.text(`Nombre: ${formData.get('nombre') || 'No proporcionado'}`, margin, yPosition);
+                yPosition += 7;
+                
+                const puestoText = document.getElementById('puesto').options[document.getElementById('puesto').selectedIndex]?.text || 'No proporcionado';
+                doc.text(`Puesto: ${puestoText.replace(/[^\w\s]/gi, '')}`, margin, yPosition);
+                yPosition += 15;
+                
+                // Función para agregar secciones
+                function addSection(title, questions) {
+                    if (yPosition > 260) {
+                        doc.addPage();
+                        yPosition = margin;
+                    }
+                    
+                    doc.setFontSize(14);
+                    doc.setTextColor(secondaryColor);
+                    doc.text(title, margin, yPosition);
+                    yPosition += 10;
+                    
+                    doc.setFontSize(11);
+                    doc.setTextColor(textColor);
+                    
+                    questions.forEach(({question, answer}) => {
+                        if (answer && answer.trim() !== '') {
+                            if (yPosition > 260) {
+                                doc.addPage();
+                                yPosition = margin;
+                            }
+                            
+                            // Pregunta (sin emojis)
+                            const cleanQuestion = question.replace(/[^\w\s¿?]/gi, '');
+                            doc.setFont('helvetica', 'bold');
+                            doc.text(cleanQuestion, margin, yPosition);
+                            yPosition += 7;
+                            
+                            // Respuesta
+                            doc.setFont('helvetica', 'normal');
+                            const cleanAnswer = answer.replace(/[^\w\s.,;:¿?¡!]/gi, '');
+                            const lines = doc.splitTextToSize(cleanAnswer, 180);
+                            doc.text(lines, margin + 5, yPosition);
+                            yPosition += (lines.length * 7) + 10;
+                        }
+                    });
+                }
+                
+                // Bloque 1: Mapeo de Responsabilidades
+                addSection('1. Mapeo de Responsabilidades', [
+                    {
+                        question: '1.1 ¿Cuáles son tus principales responsabilidades en el día a día?',
+                        answer: formData.get('responsabilidades_principales') || 'No respondido'
+                    },
+                    {
+                        question: '1.1 ¿Qué actividades consumen más tiempo en tu semana?',
+                        answer: formData.get('actividades_tiempo') || 'No respondido'
+                    },
+                    {
+                        question: '1.1 ¿Hay tareas que compartes con otros miembros del equipo?',
+                        answer: formData.get('tareas_compartidas') || 'No respondido'
+                    },
+                    {
+                        question: '1.3 ¿Con quién del equipo de RH colaboras más frecuentemente y para qué?',
+                        answer: formData.get('colaboraciones') || 'No respondido'
+                    }
+                ]);
+                
+                // Subáreas seleccionadas (sin emojis)
+                const subareas = [];
+                document.querySelectorAll('input[name="subareas[]"]:checked').forEach(checkbox => {
+                    subareas.push(checkbox.nextElementSibling.textContent.replace(/[^\w\s]/gi, ''));
+                });
+                
+                if (subareas.length > 0) {
+                    if (yPosition > 250) {
+                        doc.addPage();
+                        yPosition = margin;
+                    }
+                    
+                    doc.setFont('helvetica', 'bold');
+                    doc.text('1.2 Subáreas que maneja:', margin, yPosition);
+                    yPosition += 7;
+                    
+                    doc.setFont('helvetica', 'normal');
+                    doc.text(subareas.join(', '), margin + 5, yPosition);
+                    yPosition += 15;
+                }
+                
+                // Otras subáreas
+                if (formData.get('otras_subareas')) {
+                    doc.setFont('helvetica', 'bold');
+                    doc.text('Otras subáreas mencionadas:', margin, yPosition);
+                    yPosition += 7;
+                    
+                    doc.setFont('helvetica', 'normal');
+                    doc.text(formData.get('otras_subareas').replace(/[^\w\s]/gi, ''), margin + 5, yPosition);
+                    yPosition += 15;
+                }
+                
+                // Bloque 2: Análisis de Procesos Actuales
+                addSection('2. Análisis de Procesos Actuales', [
+                    {
+                        question: '2.1 ¿Qué software/sistemas usas actualmente?',
+                        answer: formData.get('herramientas_software') || 'No respondido'
+                    },
+                    {
+                        question: '2.1 Excel: ¿Para qué lo usas? ¿Qué tan complejo?',
+                        answer: formData.get('uso_excel') || 'No respondido'
+                    },
+                    {
+                        question: '2.1 Documentos físicos: ¿Cuáles y por qué?',
+                        answer: formData.get('documentos_fisicos') || 'No respondido'
+                    },
+                    {
+                        question: '2.1 ¿Qué herramientas usas para comunicarte?',
+                        answer: formData.get('comunicacion_herramientas') || 'No respondido'
+                    },
+                    {
+                        question: '2.2 Describe tu actividad más importante paso a paso:',
+                        answer: formData.get('actividad_principal') || 'No respondido'
+                    }
+                ]);
+                
+                // Bloque 3: Identificación de Puntos de Dolor
+                addSection('3. Identificación de Puntos de Dolor', [
+                    {
+                        question: '3.1 ¿Cuáles son las 3 cosas que más te frustran o te quitan tiempo?',
+                        answer: formData.get('frustraciones') || 'No respondido'
+                    },
+                    {
+                        question: '3.2 ¿Qué actividades repites mucho y podrían automatizarse?',
+                        answer: formData.get('tareas_repetitivas') || 'No respondido'
+                    },
+                    {
+                        question: '3.3 ¿Qué tipo de consultas o solicitudes recibes más frecuentemente?',
+                        answer: formData.get('consultas_frecuentes') || 'No respondido'
+                    }
+                ]);
+                
+                // Bloque 4: Visión y Necesidades
+                addSection('4. Visión y Necesidades', [
+                    {
+                        question: '4.1 Si pudieras mejorar una sola cosa con tecnología, ¿qué sería?',
+                        answer: formData.get('mejora_ideal') || 'No respondido'
+                    },
+                    {
+                        question: '4.2 ¿Qué tan cómodo te sientes con nuevas herramientas digitales? (1-10)',
+                        answer: formData.get('comodidad_tecnologia') || 'No respondido'
+                    }
+                ]);
+                
+                // Formatos de capacitación seleccionados (sin emojis)
+                const formatos = [];
+                document.querySelectorAll('input[name="formatos_capacitacion[]"]:checked').forEach(checkbox => {
+                    formatos.push(checkbox.nextElementSibling.textContent.replace(/[^\w\s]/gi, ''));
+                });
+                
+                if (formatos.length > 0) {
+                    if (yPosition > 250) {
+                        doc.addPage();
+                        yPosition = margin;
+                    }
+                    
+                    doc.setFont('helvetica', 'bold');
+                    doc.text('4.3 Formatos de capacitación preferidos:', margin, yPosition);
+                    yPosition += 7;
+                    
+                    doc.setFont('helvetica', 'normal');
+                    doc.text(formatos.join(', '), margin + 5, yPosition);
+                    yPosition += 15;
+                }
+                
+                // Bloque 5: Priorización y Recursos
+                addSection('5. Priorización y Recursos', [
+                    {
+                        question: '5.1 ¿Qué problemas serían más fáciles de resolver y cuáles tendrían mayor impacto?',
+                        answer: formData.get('priorizacion_problemas') || 'No respondido'
+                    },
+                    {
+                        question: '5.2 ¿Qué recursos tienes disponibles para implementar mejoras?',
+                        answer: formData.get('recursos_disponibles') || 'No respondido'
+                    }
+                ]);
+                
+                // Bloque 6: Cierre y Próximos Pasos
+                addSection('6. Cierre y Próximos Pasos', [
+                    {
+                        question: '6.1 ¿Ya tienes en mente algunas herramientas de IA que te gustaría implementar?',
+                        answer: formData.get('herramientas_ia_mind') || 'No respondido'
+                    },
+                    {
+                        question: '6.2 ¿Algo más que consideres importante?',
+                        answer: formData.get('informacion_adicional') || 'No respondido'
+                    }
+                ]);
+                
+                // Pie de página
+                if (yPosition > 220) {
+                    doc.addPage();
+                    yPosition = margin;
+                }
+                
+                doc.setFontSize(12);
+                doc.setTextColor(primaryColor);
+                doc.text('¡Gracias por completar la entrevista!', 105, yPosition, { align: 'center' });
+                yPosition += 10;
+                
+                doc.setFontSize(10);
+                doc.setTextColor(lightTextColor);
+                doc.text('Por favor envía este documento a Iveth por WhatsApp para continuar con el proceso.', 105, yPosition, { align: 'center' });
+                yPosition += 10;
+                
+                doc.setTextColor(secondaryColor);
+                doc.text('WhatsApp: https://wa.link/v0dqdm', 105, yPosition, { align: 'center' });
+                
+                // Generar el blob del PDF
+                const pdfBlob = doc.output('blob');
+                const pdfUrl = URL.createObjectURL(pdfBlob);
+                
+                // Crear enlace temporal para descarga
+                const tempLink = document.createElement('a');
+                tempLink.href = pdfUrl;
+                tempLink.download = `Entrevista_RH_${formData.get('nombre') || 'Anonimo'}.pdf`;
+                document.body.appendChild(tempLink);
+                tempLink.click();
+                
+                // Limpiar después de la descarga
+                setTimeout(() => {
+                    document.body.removeChild(tempLink);
+                    URL.revokeObjectURL(pdfUrl);
+                    resolve();
+                }, 100);
+            });
+        }
+        
+        // Crear partículas decorativas
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Posición aleatoria
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Tamaño aleatorio
+                const size = Math.random() * 5 + 3;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Opacidad aleatoria
+                particle.style.opacity = Math.random() * 0.5 + 0.1;
+                
+                // Duración de animación aleatoria
+                particle.style.animationDuration = `${Math.random() * 10 + 5}s`;
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+    </script>
+</body>
+</html>
